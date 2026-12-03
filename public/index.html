@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOLLOWUP - Social Growth Platform</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0b1020;color:white}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26304a}
+.logo{font-size:27px;font-weight:bold;color:#61e6c2}
+.hero{text-align:center;padding:65px 20px 35px}
+.hero h1{font-size:42px;margin-bottom:12px}
+.hero p{color:#aebbd2;line-height:1.7}
+button{background:#61e6c2;color:#07131b;border:0;padding:13px 22px;border-radius:9px;font-weight:bold;cursor:pointer}
+.container{max-width:1050px;margin:auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
+.card{background:#151e32;padding:23px;border-radius:15px;border:1px solid #283550}
+.card h3{margin-top:0}
+.card p{color:#aebbd2;line-height:1.5}
+.platform{font-size:30px}
+input{width:100%;padding:13px;margin:8px 0 15px;border-radius:8px;border:1px solid #39445e;background:#0b1020;color:white}
+#result{color:#61e6c2}
+footer{text-align:center;color:#8290a8;padding:35px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">FOLLOWUP</div>
+  <div>Social Growth Platform</div>
+</header>
+
+<section class="hero">
+  <h1>Grow Your Audience.</h1>
+  <p>One platform. Four social networks.<br>
+  Build your audience with real strategies.</p>
+  <button onclick="document.getElementById('connect').scrollIntoView({behavior:'smooth'})">
+    Get Started
+  </button>
+</section>
+
+<main class="container">
+  <h2>Choose Your Platform</h2>
+  <div class="grid">
+    <div class="card"><div class="platform">▶️</div><h3>YouTube</h3><p>Grow subscribers and video views through better content strategies.</p></div>
+    <div class="card"><div class="platform">🎵</div><h3>TikTok</h3><p>Discover content ideas and improve audience engagement.</p></div>
+    <div class="card"><div class="platform">📸</div><h3>Instagram</h3><p>Build your community and improve your reach.</p></div>
+    <div class="card"><div class="platform">📘</div><h3>Facebook</h3><p>Reach more people and grow your page.</p></div>
+  </div>
+
+  <section class="card" id="connect" style="margin-top:30px">
+    <h2>Analyze Your Social Account</h2>
+    <label>Choose platform</label>
+    <select id="platform" style="width:100%;padding:13px;margin:8px 0 15px;border-radius:8px">
+      <option>YouTube</option>
+      <option>TikTok</option>
+      <option>Instagram</option>
+      <option>Facebook</option>
+    </select>
+    <label>Paste your public profile link</label>
+    <input id="profile" type="url" placeholder="https://...">
+    <button onclick="analyze()">Analyze Account</button>
+    <p id="result"></p>
+  </section>
+</main>
+
+<footer>FOLLOWUP © 2026 — Grow Real. Grow Together.</footer>
+
+<script>
+async function analyze(){
+  const platform=document.getElementById("platform").value;
+  const profile=document.getElementById("profile").value.trim();
+  const result=document.getElementById("result");
+
+  if(!profile.startsWith("https://") && !profile.startsWith("http://")){
+    result.textContent="Please enter a valid profile link.";
+    return;
+  }
+
+  result.textContent="Your profile link has been entered. Account analytics will be connected in the next phase.";
+}
+</script>
+</body>
+</html>
