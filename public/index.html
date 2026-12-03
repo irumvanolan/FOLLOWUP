@@ -3,124 +3,180 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FOLLOWUP | Creator Growth</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Follow-Up Reminder</title>
 <style>
-:root{--bg:#080b18;--panel:#11172a;--line:#252d45;--muted:#9ba8c5;--purple:#9165ff;--cyan:#49e4d0}
+:root{--bg:#f4f6fb;--navy:#172554;--blue:#4f46e5;--muted:#64748b;--line:#e5eaf2}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#fff;font-family:Inter,Arial,sans-serif}
-button,input,select{font:inherit}
-header{height:76px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#0b1020}
-.logo{font-size:25px;font-weight:800;letter-spacing:2px}
-.logo span{color:var(--cyan)}
-nav{display:flex;gap:28px}
-nav a{color:var(--muted);text-decoration:none;font-size:13px}
-nav a:hover{color:white}
-.header-btn,.primary{border:0;background:linear-gradient(110deg,#8960ff,#4c9bff);color:white;padding:12px 20px;border-radius:10px;font-weight:700;cursor:pointer}
-.hero{padding:85px 20px 65px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#342267 0%,#11152c 40%,transparent 75%)}
-.tag{display:inline-block;padding:9px 15px;border:1px solid #55458d;background:#241c43;border-radius:30px;color:#c6b5ff;font-size:12px}
-h1{font-size:clamp(38px,6vw,68px);line-height:1.08;letter-spacing:-3px;margin:25px 0 18px}
-.gradient{background:linear-gradient(90deg,#a58aff,#52e7d5);background-clip:text;color:transparent}
-.hero p{color:var(--muted);line-height:1.8;max-width:590px;margin:0 auto 28px;font-size:15px}
-.container{max-width:1120px;margin:auto;padding:35px 22px}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px}
-h2{font-size:22px;margin:0}
-.muted{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-.card{background:linear-gradient(145deg,#151c32,#101629);border:1px solid var(--line);border-radius:17px;padding:23px;transition:.25s}
-.card:hover{transform:translateY(-4px);border-color:#8065d9}
-.platform-icon{height:47px;width:47px;display:grid;place-items:center;border-radius:13px;background:#252b45;font-size:25px;margin-bottom:17px}
-.card h3{margin:0 0 9px;font-size:16px}
-.card p{font-size:12px;color:var(--muted);line-height:1.7;min-height:42px}
-.small-btn{background:#242b45;border:1px solid #38405c;color:#fff;padding:10px 14px;border-radius:9px;cursor:pointer;font-size:12px}
-.small-btn:hover{background:#44366d}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:30px 0}
-.stat{background:#11172a;border:1px solid var(--line);padding:22px;border-radius:14px}
-.stat strong{font-size:25px;display:block;margin:9px 0}
-.stat span{font-size:12px;color:var(--muted)}
-.analyzer{background:linear-gradient(120deg,#191a3b,#121d30);border:1px solid #46416e;border-radius:19px;padding:28px;margin-top:35px}
-.form{display:grid;grid-template-columns:1fr 2fr auto;gap:12px;margin-top:20px}
-input,select{width:100%;padding:14px;border-radius:9px;background:#0b1020;color:white;border:1px solid #343d5b;outline:none}
-input:focus,select:focus{border-color:#9270ff}
-#result{color:var(--cyan);font-size:13px;margin-top:15px}
-footer{border-top:1px solid var(--line);text-align:center;padding:28px;color:var(--muted);font-size:12px}
-@media(max-width:750px){nav{display:none}.grid{grid-template-columns:repeat(2,1fr)}.form{grid-template-columns:1fr}.stats{grid-template-columns:1fr}header{padding:0 18px}.hero{padding-top:60px}h1{letter-spacing:-1.5px}}
-@media(max-width:400px){.grid{grid-template-columns:1fr}}
+body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:#172033}
+header{background:linear-gradient(120deg,#172554,#4338ca);color:white;padding:28px 7%}
+.brand{font-size:13px;letter-spacing:3px;font-weight:800;color:#c7d2fe}
+header h1{font-size:30px;margin:15px 0 6px}
+header p{color:#dbeafe;margin:0}
+main{max-width:1150px;margin:30px auto;padding:0 20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}
+.stat,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 20px #17255408}
+.stat small{color:var(--muted)}
+.stat h2{font-size:30px;margin:10px 0 0;color:var(--navy)}
+.layout{display:grid;grid-template-columns:380px 1fr;gap:20px}
+.panel h2{font-size:19px;margin:0 0 20px}
+label{display:block;font-size:13px;font-weight:700;margin:15px 0 7px}
+input,textarea{width:100%;padding:12px;border:1px solid #dbe2ed;border-radius:9px;font:inherit;outline:none;background:#fbfcff}
+input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #4f46e51a}
+textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:9px;padding:12px 16px;font-weight:700;cursor:pointer}
+.primary{background:var(--blue);color:white;width:100%;margin-top:20px}
+.primary:hover{background:#3730a3}
+.reminder{border:1px solid var(--line);padding:16px;border-radius:12px;margin-bottom:12px}
+.reminder-top{display:flex;justify-content:space-between;gap:10px}
+.reminder h3{margin:0 0 6px;font-size:16px}
+.muted{font-size:13px;color:var(--muted)}
+.message{margin:12px 0;color:#334155;white-space:pre-wrap}
+.tag{font-size:11px;font-weight:800;padding:6px 9px;border-radius:20px;background:#eef2ff;color:#4338ca;height:max-content}
+.tag.done{background:#dcfce7;color:#166534}
+.actions{display:flex;gap:8px;margin-top:12px}
+.actions button{font-size:12px;padding:8px 11px;background:#f1f5f9;color:#334155}
+.actions .delete{background:#fff1f2;color:#be123c}
+.empty{text-align:center;padding:35px 10px;color:var(--muted)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+.toolbar h2{margin:0}
+select{padding:9px;border:1px solid var(--line);border-radius:8px;background:white}
+footer{text-align:center;color:#94a3b8;font-size:12px;padding:30px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:14px}.stat h2{font-size:23px}header{padding:24px 20px}}
+@media(max-width:420px){.stats{grid-template-columns:1fr}.toolbar{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">FOLLOW<span>UP.</span></div>
- <nav>
-  <a href="#home">Home</a>
-  <a href="#platforms">Platforms</a>
-  <a href="#analyzer">Analytics</a>
-  <a href="#about">About</a>
- </nav>
- <button class="header-btn" onclick="document.getElementById('analyzer').scrollIntoView({behavior:'smooth'})">Get Started</button>
+  <div class="brand">FOLLOWUP</div>
+  <h1>Follow-Up Reminder</h1>
+  <p>Never miss an important customer follow-up.</p>
 </header>
 
-<section class="hero" id="home">
- <div class="tag">✦ THE CREATOR GROWTH PLATFORM</div>
- <h1>Make Your Audience<br><span class="gradient">Impossible to Ignore.</span></h1>
- <p>One powerful platform to understand your audience, plan better content and grow your presence across social media.</p>
- <button class="primary" onclick="document.getElementById('platforms').scrollIntoView({behavior:'smooth'})">Explore Platforms →</button>
-</section>
+<main>
+  <section class="stats">
+    <div class="stat"><small>Total reminders</small><h2 id="total">0</h2></div>
+    <div class="stat"><small>Pending</small><h2 id="pending">0</h2></div>
+    <div class="stat"><small>Completed</small><h2 id="completed">0</h2></div>
+  </section>
 
-<main class="container">
- <div class="section-head" id="platforms">
-  <div><h2>Your Social Platforms</h2><p class="muted">One dashboard. All your channels.</p></div>
- </div>
- <div class="grid">
-  <div class="card"><div class="platform-icon">▶️</div><h3>YouTube</h3><p>Understand your channel and create a smarter video strategy.</p><button class="small-btn" onclick="choose('YouTube')">Explore channel →</button></div>
-  <div class="card"><div class="platform-icon">♪</div><h3>TikTok</h3><p>Discover content opportunities and improve engagement.</p><button class="small-btn" onclick="choose('TikTok')">Explore account →</button></div>
-  <div class="card"><div class="platform-icon">◎</div><h3>Instagram</h3><p>Build your community with a consistent content strategy.</p><button class="small-btn" onclick="choose('Instagram')">Explore account →</button></div>
-  <div class="card"><div class="platform-icon">f</div><h3>Facebook</h3><p>Improve your page presence and connect with your audience.</p><button class="small-btn" onclick="choose('Facebook')">Explore page →</button></div>
- </div>
+  <section class="layout">
+    <div class="panel">
+      <h2 id="formTitle">＋ Create Reminder</h2>
+      <form id="reminderForm">
+        <label for="customer">Customer Name</label>
+        <input id="customer" placeholder="Enter customer name" required>
 
- <div class="section-head" style="margin-top:40px">
-  <div><h2>Growth Workspace</h2><p class="muted">Your creator tools in one place.</p></div>
- </div>
- <div class="stats">
-  <div class="stat"><span>CONNECTED PLATFORMS</span><strong>0</strong><span>Connect your first account</span></div>
-  <div class="stat"><span>GROWTH REPORTS</span><strong>0</strong><span>Reports will appear here</span></div>
-  <div class="stat"><span>CONTENT IDEAS</span><strong>Ready</strong><span>Plan your next post</span></div>
- </div>
+        <label for="email">Customer Email</label>
+        <input id="email" type="email" placeholder="customer@email.com">
 
- <section class="analyzer" id="analyzer">
-  <div class="tag">CREATOR TOOLS</div>
-  <h2 style="margin-top:18px">Start Growing Smarter.</h2>
-  <p class="muted">Enter a public social media profile to begin.</p>
-  <div class="form">
-   <select id="platform">
-    <option>YouTube</option><option>TikTok</option><option>Instagram</option><option>Facebook</option>
-   </select>
-   <input id="profile" type="url" placeholder="Paste your public profile URL">
-   <button class="primary" onclick="analyze()">Continue →</button>
-  </div>
-  <div id="result"></div>
- </section>
- <section id="about" style="padding:45px 0">
-  <h2>Grow Real. Grow Together.</h2>
-  <p class="muted">FOLLOWUP helps creators build authentic audiences through better insights, content planning and creator partnerships.</p>
- </section>
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="What do you need to follow up about?" required></textarea>
+
+        <label for="dateTime">Date &amp; Time</label>
+        <input id="dateTime" type="datetime-local" required>
+
+        <button class="primary" type="submit" id="submitBtn">Schedule Reminder</button>
+        <button type="button" id="cancelEdit" style="display:none;width:100%;margin-top:8px;background:#f1f5f9">Cancel editing</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar">
+        <h2>Scheduled Reminders</h2>
+        <select id="filter">
+          <option value="all">All reminders</option>
+          <option value="pending">Pending</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+      <div id="reminderList"></div>
+    </div>
+  </section>
 </main>
-<footer>FOLLOWUP © 2026 · Built for creators worldwide.</footer>
+
+<footer>FOLLOWUP · Stay connected. Never miss a follow-up.</footer>
+
 <script>
-function choose(name){
- document.getElementById("platform").value=name;
- document.getElementById("analyzer").scrollIntoView({behavior:"smooth"});
+const KEY = "followup_reminders_v1";
+let reminders = JSON.parse(localStorage.getItem(KEY) || "[]");
+let editingId = null;
+
+const $ = id => document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(reminders));render();}
+
+function render(){
+  const completed = reminders.filter(r=>r.done).length;
+  $("total").textContent=reminders.length;
+  $("completed").textContent=completed;
+  $("pending").textContent=reminders.length-completed;
+
+  const filter=$("filter").value;
+  const shown=reminders.filter(r=>filter==="all"||(filter==="completed"?r.done:!r.done))
+    .sort((a,b)=>new Date(a.date)-new Date(b.date));
+
+  $("reminderList").innerHTML=shown.length?shown.map(r=>`
+    <article class="reminder">
+      <div class="reminder-top">
+        <div><h3>${escapeHTML(r.name)}</h3>
+        <div class="muted">${escapeHTML(r.email||"No email provided")}</div></div>
+        <span class="tag ${r.done?"done":""}">${r.done?"COMPLETED":"PENDING"}</span>
+      </div>
+      <div class="message">${escapeHTML(r.message)}</div>
+      <div class="muted">📅 ${new Date(r.date).toLocaleString()}</div>
+      <div class="actions">
+        <button onclick="toggleDone('${r.id}')">${r.done?"Reopen":"Complete"}</button>
+        <button onclick="editReminder('${r.id}')">Edit</button>
+        <button class="delete" onclick="deleteReminder('${r.id}')">Delete</button>
+      </div>
+    </article>`).join(""):`<div class="empty">📭<br><br>No reminders yet.<br>Create your first reminder.</div>`;
 }
-function analyze(){
- const url=document.getElementById("profile").value.trim();
- const result=document.getElementById("result");
- if(!/^https?:\/\/.+/i.test(url)){
-  result.textContent="Please enter a valid public profile URL.";
-  return;
- }
- result.textContent="Profile submitted. Live analytics connection is coming in the next phase.";
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
+
+$("reminderForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const item={
+    id:editingId||String(Date.now()),
+    name:$("customer").value.trim(),
+    email:$("email").value.trim(),
+    message:$("message").value.trim(),
+    date:$("dateTime").value,
+    done:editingId?!!reminders.find(r=>r.id===editingId)?.done:false
+  };
+  if(new Date(item.date)<=new Date()){alert("Please choose a future date and time.");return;}
+  if(editingId){reminders=reminders.map(r=>r.id===editingId?item:r);}
+  else reminders.push(item);
+  save();resetForm();
+});
+
+function editReminder(id){
+  const r=reminders.find(x=>x.id===id);if(!r)return;
+  editingId=id;
+  $("customer").value=r.name;$("email").value=r.email;
+  $("message").value=r.message;$("dateTime").value=r.date;
+  $("formTitle").textContent="Edit Reminder";
+  $("submitBtn").textContent="Save Changes";
+  $("cancelEdit").style.display="block";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function resetForm(){
+  editingId=null;$("reminderForm").reset();
+  $("formTitle").textContent="＋ Create Reminder";
+  $("submitBtn").textContent="Schedule Reminder";
+  $("cancelEdit").style.display="none";
+}
+function toggleDone(id){
+  reminders=reminders.map(r=>r.id===id?{...r,done:!r.done}:r);save();
+}
+function deleteReminder(id){
+  if(confirm("Delete this reminder?")){reminders=reminders.filter(r=>r.id!==id);save();}
+}
+$("cancelEdit").addEventListener("click",resetForm);
+$("filter").addEventListener("change",render);
+render();
 </script>
 </body>
 </html>
