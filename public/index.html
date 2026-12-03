@@ -3,82 +3,123 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FOLLOWUP - Social Growth Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOLLOWUP | Creator Growth</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+:root{--bg:#080b18;--panel:#11172a;--line:#252d45;--muted:#9ba8c5;--purple:#9165ff;--cyan:#49e4d0}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#0b1020;color:white}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26304a}
-.logo{font-size:27px;font-weight:bold;color:#61e6c2}
-.hero{text-align:center;padding:65px 20px 35px}
-.hero h1{font-size:42px;margin-bottom:12px}
-.hero p{color:#aebbd2;line-height:1.7}
-button{background:#61e6c2;color:#07131b;border:0;padding:13px 22px;border-radius:9px;font-weight:bold;cursor:pointer}
-.container{max-width:1050px;margin:auto;padding:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
-.card{background:#151e32;padding:23px;border-radius:15px;border:1px solid #283550}
-.card h3{margin-top:0}
-.card p{color:#aebbd2;line-height:1.5}
-.platform{font-size:30px}
-input{width:100%;padding:13px;margin:8px 0 15px;border-radius:8px;border:1px solid #39445e;background:#0b1020;color:white}
-#result{color:#61e6c2}
-footer{text-align:center;color:#8290a8;padding:35px}
+body{margin:0;background:var(--bg);color:#fff;font-family:Inter,Arial,sans-serif}
+button,input,select{font:inherit}
+header{height:76px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#0b1020}
+.logo{font-size:25px;font-weight:800;letter-spacing:2px}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:28px}
+nav a{color:var(--muted);text-decoration:none;font-size:13px}
+nav a:hover{color:white}
+.header-btn,.primary{border:0;background:linear-gradient(110deg,#8960ff,#4c9bff);color:white;padding:12px 20px;border-radius:10px;font-weight:700;cursor:pointer}
+.hero{padding:85px 20px 65px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#342267 0%,#11152c 40%,transparent 75%)}
+.tag{display:inline-block;padding:9px 15px;border:1px solid #55458d;background:#241c43;border-radius:30px;color:#c6b5ff;font-size:12px}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.08;letter-spacing:-3px;margin:25px 0 18px}
+.gradient{background:linear-gradient(90deg,#a58aff,#52e7d5);background-clip:text;color:transparent}
+.hero p{color:var(--muted);line-height:1.8;max-width:590px;margin:0 auto 28px;font-size:15px}
+.container{max-width:1120px;margin:auto;padding:35px 22px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px}
+h2{font-size:22px;margin:0}
+.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.card{background:linear-gradient(145deg,#151c32,#101629);border:1px solid var(--line);border-radius:17px;padding:23px;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:#8065d9}
+.platform-icon{height:47px;width:47px;display:grid;place-items:center;border-radius:13px;background:#252b45;font-size:25px;margin-bottom:17px}
+.card h3{margin:0 0 9px;font-size:16px}
+.card p{font-size:12px;color:var(--muted);line-height:1.7;min-height:42px}
+.small-btn{background:#242b45;border:1px solid #38405c;color:#fff;padding:10px 14px;border-radius:9px;cursor:pointer;font-size:12px}
+.small-btn:hover{background:#44366d}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:30px 0}
+.stat{background:#11172a;border:1px solid var(--line);padding:22px;border-radius:14px}
+.stat strong{font-size:25px;display:block;margin:9px 0}
+.stat span{font-size:12px;color:var(--muted)}
+.analyzer{background:linear-gradient(120deg,#191a3b,#121d30);border:1px solid #46416e;border-radius:19px;padding:28px;margin-top:35px}
+.form{display:grid;grid-template-columns:1fr 2fr auto;gap:12px;margin-top:20px}
+input,select{width:100%;padding:14px;border-radius:9px;background:#0b1020;color:white;border:1px solid #343d5b;outline:none}
+input:focus,select:focus{border-color:#9270ff}
+#result{color:var(--cyan);font-size:13px;margin-top:15px}
+footer{border-top:1px solid var(--line);text-align:center;padding:28px;color:var(--muted);font-size:12px}
+@media(max-width:750px){nav{display:none}.grid{grid-template-columns:repeat(2,1fr)}.form{grid-template-columns:1fr}.stats{grid-template-columns:1fr}header{padding:0 18px}.hero{padding-top:60px}h1{letter-spacing:-1.5px}}
+@media(max-width:400px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">FOLLOWUP</div>
-  <div>Social Growth Platform</div>
+ <div class="logo">FOLLOW<span>UP.</span></div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#platforms">Platforms</a>
+  <a href="#analyzer">Analytics</a>
+  <a href="#about">About</a>
+ </nav>
+ <button class="header-btn" onclick="document.getElementById('analyzer').scrollIntoView({behavior:'smooth'})">Get Started</button>
 </header>
 
-<section class="hero">
-  <h1>Grow Your Audience.</h1>
-  <p>One platform. Four social networks.<br>
-  Build your audience with real strategies.</p>
-  <button onclick="document.getElementById('connect').scrollIntoView({behavior:'smooth'})">
-    Get Started
-  </button>
+<section class="hero" id="home">
+ <div class="tag">✦ THE CREATOR GROWTH PLATFORM</div>
+ <h1>Make Your Audience<br><span class="gradient">Impossible to Ignore.</span></h1>
+ <p>One powerful platform to understand your audience, plan better content and grow your presence across social media.</p>
+ <button class="primary" onclick="document.getElementById('platforms').scrollIntoView({behavior:'smooth'})">Explore Platforms →</button>
 </section>
 
 <main class="container">
-  <h2>Choose Your Platform</h2>
-  <div class="grid">
-    <div class="card"><div class="platform">▶️</div><h3>YouTube</h3><p>Grow subscribers and video views through better content strategies.</p></div>
-    <div class="card"><div class="platform">🎵</div><h3>TikTok</h3><p>Discover content ideas and improve audience engagement.</p></div>
-    <div class="card"><div class="platform">📸</div><h3>Instagram</h3><p>Build your community and improve your reach.</p></div>
-    <div class="card"><div class="platform">📘</div><h3>Facebook</h3><p>Reach more people and grow your page.</p></div>
+ <div class="section-head" id="platforms">
+  <div><h2>Your Social Platforms</h2><p class="muted">One dashboard. All your channels.</p></div>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="platform-icon">▶️</div><h3>YouTube</h3><p>Understand your channel and create a smarter video strategy.</p><button class="small-btn" onclick="choose('YouTube')">Explore channel →</button></div>
+  <div class="card"><div class="platform-icon">♪</div><h3>TikTok</h3><p>Discover content opportunities and improve engagement.</p><button class="small-btn" onclick="choose('TikTok')">Explore account →</button></div>
+  <div class="card"><div class="platform-icon">◎</div><h3>Instagram</h3><p>Build your community with a consistent content strategy.</p><button class="small-btn" onclick="choose('Instagram')">Explore account →</button></div>
+  <div class="card"><div class="platform-icon">f</div><h3>Facebook</h3><p>Improve your page presence and connect with your audience.</p><button class="small-btn" onclick="choose('Facebook')">Explore page →</button></div>
+ </div>
+
+ <div class="section-head" style="margin-top:40px">
+  <div><h2>Growth Workspace</h2><p class="muted">Your creator tools in one place.</p></div>
+ </div>
+ <div class="stats">
+  <div class="stat"><span>CONNECTED PLATFORMS</span><strong>0</strong><span>Connect your first account</span></div>
+  <div class="stat"><span>GROWTH REPORTS</span><strong>0</strong><span>Reports will appear here</span></div>
+  <div class="stat"><span>CONTENT IDEAS</span><strong>Ready</strong><span>Plan your next post</span></div>
+ </div>
+
+ <section class="analyzer" id="analyzer">
+  <div class="tag">CREATOR TOOLS</div>
+  <h2 style="margin-top:18px">Start Growing Smarter.</h2>
+  <p class="muted">Enter a public social media profile to begin.</p>
+  <div class="form">
+   <select id="platform">
+    <option>YouTube</option><option>TikTok</option><option>Instagram</option><option>Facebook</option>
+   </select>
+   <input id="profile" type="url" placeholder="Paste your public profile URL">
+   <button class="primary" onclick="analyze()">Continue →</button>
   </div>
-
-  <section class="card" id="connect" style="margin-top:30px">
-    <h2>Analyze Your Social Account</h2>
-    <label>Choose platform</label>
-    <select id="platform" style="width:100%;padding:13px;margin:8px 0 15px;border-radius:8px">
-      <option>YouTube</option>
-      <option>TikTok</option>
-      <option>Instagram</option>
-      <option>Facebook</option>
-    </select>
-    <label>Paste your public profile link</label>
-    <input id="profile" type="url" placeholder="https://...">
-    <button onclick="analyze()">Analyze Account</button>
-    <p id="result"></p>
-  </section>
+  <div id="result"></div>
+ </section>
+ <section id="about" style="padding:45px 0">
+  <h2>Grow Real. Grow Together.</h2>
+  <p class="muted">FOLLOWUP helps creators build authentic audiences through better insights, content planning and creator partnerships.</p>
+ </section>
 </main>
-
-<footer>FOLLOWUP © 2026 — Grow Real. Grow Together.</footer>
-
+<footer>FOLLOWUP © 2026 · Built for creators worldwide.</footer>
 <script>
-async function analyze(){
-  const platform=document.getElementById("platform").value;
-  const profile=document.getElementById("profile").value.trim();
-  const result=document.getElementById("result");
-
-  if(!profile.startsWith("https://") && !profile.startsWith("http://")){
-    result.textContent="Please enter a valid profile link.";
-    return;
-  }
-
-  result.textContent="Your profile link has been entered. Account analytics will be connected in the next phase.";
+function choose(name){
+ document.getElementById("platform").value=name;
+ document.getElementById("analyzer").scrollIntoView({behavior:"smooth"});
+}
+function analyze(){
+ const url=document.getElementById("profile").value.trim();
+ const result=document.getElementById("result");
+ if(!/^https?:\/\/.+/i.test(url)){
+  result.textContent="Please enter a valid public profile URL.";
+  return;
+ }
+ result.textContent="Profile submitted. Live analytics connection is coming in the next phase.";
 }
 </script>
 </body>
