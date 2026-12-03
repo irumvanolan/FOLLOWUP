@@ -12,17 +12,12 @@ app.get("/api/health", (req, res) => {
   res.json({
     status: "online",
     app: "FOLLOWUP",
-    version: "1.0.0",
-    platforms: [
-      "YouTube",
-      "TikTok",
-      "Instagram",
-      "Facebook"
-    ]
+    version: "1.0.1",
+    platforms: ["YouTube", "TikTok", "Instagram", "Facebook"]
   });
 });
 
-app.get("*", (req, res) => {
+app.use((req, res) => {
   res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
