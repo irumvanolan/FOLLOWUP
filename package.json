@@ -1,0 +1,13 @@
+
+{
+  "name": "followup",
+  "version": "1.0.0",
+  "description": "Social Media Growth Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
